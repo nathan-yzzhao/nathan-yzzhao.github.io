@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 160" fill="none">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#902d20"/>
+      <stop offset="1" stop-color="#bd5540"/>
+    </linearGradient>
+    <g id="rotor" fill="#fff4e6">
+      <path d="M-.65-.7 1.2-11 .2-35Q-.3-36-.6-35L-2.2-10Z"/>
+      <path d="M-.65-.7 1.2-11 .2-35Q-.3-36-.6-35L-2.2-10Z" transform="rotate(120)"/>
+      <path d="M-.65-.7 1.2-11 .2-35Q-.3-36-.6-35L-2.2-10Z" transform="rotate(240)"/>
+      <circle r="2.1"/>
+    </g>
+    <g id="turbine">
+      <path d="M-.7 1 -1.85 65H1.85L.7 1Z" fill="#fff4e6"/>
+      <use href="#rotor" transform="rotate(16)"/>
+    </g>
+    <g id="pylon" stroke="#ffead9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-16 94 -6 56 -3 11 0 0 3 11 6 56 16 94M-6 56H6M-7 61H7M-11 76H11"/>
+      <path d="M-3 10H3L19 17H-19L-3 10ZM-4 24H4L23 31H-23L-4 24ZM-5 39H5L27 46H-27L-5 39Z"/>
+      <path d="M-16 94 11 76 -7 61 5 46 -4 31 3 17 -3 10M16 94 -11 76 7 61 -5 46 4 31 -3 17 3 10M-3 10 -11 17 -10 13 -3 17M3 10 11 17 10 13 3 17M-4 24 -14 31 -12 27 -4 31M4 24 14 31 12 27 4 31M-5 39 -15 46 -14 42 -5 46M5 39 15 46 14 42 5 46" stroke-width=".78"/>
+      <path d="M-18 17v5M18 17v5M-22 31v5M22 31v5M-26 46v5M26 46v5" stroke-width="1.6" stroke-dasharray="1 1.35"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H360V160H0Z"/>
+  <g stroke="#ffe1c9" stroke-linecap="round" opacity=".32" stroke-width=".75">
+    <path d="M0 36H28m-12-4H40M83 20h35m-13 4h44M269 33h-55m46-4h21m63 10h16M217 18h24"/>
+    <path d="M56 67h43m-11-4h23m-81 8h9m180-5h36m84 11h21"/>
+  </g>
+  <path fill="#cf7860" opacity=".6" d="M0 88 27 81 52 87 74 83 91 88 156 75 230 91 262 77 293 86 330 79 360 88V160H0Z"/>
+  <path fill="#bd5c45" d="M0 92Q20 85 57 99T118 97L227 88Q266 97 299 94T360 81V160H0Z"/>
+  <path fill="#aa4936" d="M0 105Q29 93 59 98T124 113L245 126Q311 85 360 102V160H0Z"/>
+  <g opacity=".68">
+    <use href="#turbine" transform="translate(103 75) scale(.53)"/>
+    <use href="#turbine" transform="translate(16 78) scale(.46)"/>
+    <use href="#pylon" transform="translate(249 74) scale(.51)"/>
+  </g>
+  <g stroke="#ffdecb" stroke-width=".82" opacity=".72">
+    <path d="M165 71Q208 95 240 85Q265 79 285 51Q327 68 369 42M166 82Q212 103 238 92Q260 88 281 65Q330 77 367 58M158 94Q205 112 236 100Q260 92 277 80Q328 88 366 75"/>
+    <path d="M258 85Q291 86 321 51Q343 58 370 54M260 92Q292 92 325 65Q353 71 368 68M262 100Q299 97 329 80Q349 84 367 82"/>
+  </g>
+  <use href="#pylon" transform="translate(303 29)"/>
+  <use href="#turbine" transform="translate(57 56) scale(1.04)" opacity=".94"/>
+  <path fill="#993c2d" d="M0 108Q27 104 71 116T152 129H261Q317 115 360 112V160H0Z"/>
+  <path fill="#8d3024" d="M0 125Q49 107 118 133T237 141Q325 114 360 122V160H0Z"/>
+  <path fill="#79271f" opacity=".68" d="M0 130Q45 119 116 136T223 147Q276 145 360 127V160H0Z"/>
+  <path d="M0 118Q46 107 105 129M0 134Q38 125 98 138M0 144Q46 132 99 145M254 148Q302 142 360 134M273 153Q324 147 360 142M266 133Q320 123 360 124" stroke="#ecaf96" stroke-width=".8" opacity=".38"/>
+</svg>

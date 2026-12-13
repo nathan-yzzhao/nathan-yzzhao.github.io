@@ -126,7 +126,7 @@ function prepareCatalogue(catalog) {
 
 function prepareCollaborationMap(map) {
   // Older links selected authors or publication teams within the network.
-  // The catalogue now serves those selections and includes manuscripts.
+  // The publication catalogue now serves those selections.
   const previous = new URLSearchParams(location.search);
   const selected = previous.has("author") ? "author" : "team";
   if (previous.get(selected)) {
@@ -266,7 +266,7 @@ function prepareCollaborationMap(map) {
   }
   document.fonts.ready.then(draw);
   if ("ResizeObserver" in window) {
-    const observer = new ResizeObserver(draw);
+    const observer = new ResizeObserver(() => requestAnimationFrame(draw));
     observer.observe(map);
     observer.observe(owner);
     cards.forEach(card => observer.observe(card));
@@ -405,9 +405,10 @@ function prepareProseLayout() {
       const start = range.toString().length;
       return {element, start, end: start + element.textContent.length};
     });
+    const heading = source.matches("h3");
     const alignEdges = source.matches(".reading-copy, h3");
-    const wholeWords = alignEdges && width >= 32 * fontSize;
-    const maxTracking = (alignEdges ? .04 : .03) * fontSize;
+    const wholeWords = heading || width >= 27 * fontSize;
+    const maxTracking = (heading ? .012 : .028) * fontSize;
     const minTracking = (alignEdges ? -.021 : -.016) * fontSize;
     const points = breakpoints(text).filter(({at, hyphen}) =>
       !(wholeWords && hyphen) && abbreviations.every(mark => at <= mark.start || at >= mark.end));
@@ -428,22 +429,34 @@ function prepareProseLayout() {
         if (slack < -compression - fontSize) break;
         if (!best[j] || slack < -compression - .4) continue;
         const spare = j === end ? Math.min(0, slack) : slack;
-        const maxExtra = space * .65;
+        const maxExtra = space * (heading ? .4 : .58);
         const letters = spare >= 0
           ? Math.min(maxTracking, Math.max(0, (spare - gaps * maxExtra) / (count - gaps)))
           : Math.max(minTracking, spare / count);
         const words = gaps ? Math.min(maxExtra - letters, Math.max(-.15 * space, (spare - letters * count) / gaps)) : 0;
         const missed = spare - letters * count - words * gaps;
-        let cost = best[j].cost + 24 + (alignEdges ? 10 : 2.5) * missed ** 2 + 7 * (words / space) ** 2 + 3500 * (letters / fontSize) ** 2;
+        // A small ragged edge is easier to read than a stretched title or
+        // a single word left on the second line.
+        const edgeCost = heading ? .012 : (alignEdges ? 10 : 2.5);
+        let cost = best[j].cost + 24 + edgeCost * missed ** 2 + 7 * (words / space) ** 2 + 3500 * (letters / fontSize) ** 2;
         if (points[j].hyphen) cost += points[i].hyphen ? 42 : 18;
         if (j === end && i > 0 && gaps < 2) {
-          if (alignEdges) cost += (gaps ? 45 : 110) + (points[i].hyphen ? 160 : 0);
+          if (heading) cost += gaps ? 125 : 700;
+          else if (alignEdges) cost += (gaps ? 45 : 110) + (points[i].hyphen ? 160 : 0);
           else cost += (gaps ? 360 : 900) + 2 * Math.max(0, .4 * width - natural) ** 2 + (points[i].hyphen ? 900 : 0);
         }
         // Correct subpixel rounding when a composed line can reach the margin
         // without opening conspicuous spaces between a handful of words.
         const flush = alignEdges && j !== end && missed <= Math.max(1, gaps * space * .18);
-        if (!best[i] || cost < best[i].cost) best[i] = {cost, next: j, value, trailing: slice.slice(value.length), hyphen: points[j].hyphen, letters, words, flush};
+        const naturalSpacing = heading && !flush && spare > 0;
+        if (!best[i] || cost < best[i].cost) {
+          best[i] = {
+            cost, next: j, value, trailing: slice.slice(value.length),
+            hyphen: points[j].hyphen, flush,
+            letters: naturalSpacing ? 0 : letters,
+            words: naturalSpacing ? 0 : words
+          };
+        }
       }
     }
     if (!best[0]) return;
@@ -533,24 +546,26 @@ function prepareProseLayout() {
       const result = compose(originals.get(paragraph), width, parseFloat(style.fontSize), space, parseFloat(style.letterSpacing) || 0);
       if (result) {
         paragraph.replaceChildren(result);
-        if (checkEnding) {
-          // Fractional font sizes can round differently on a canvas and in the
-          // text layout engine. Correct only lines that actually spill over.
-          const corrections = [];
-          for (const line of paragraph.children) {
-            const overflow = line.scrollWidth - line.clientWidth;
-            if (overflow > 0) {
-              const spacing = parseFloat(getComputedStyle(line).letterSpacing) || 0;
-              corrections.push([line, spacing - (overflow + .5) / line.textContent.length]);
-            }
+        // Fractional font sizes can round differently on a canvas and in the
+        // text layout engine. Correct only lines that actually spill over.
+        const corrections = [];
+        for (const line of paragraph.children) {
+          const overflow = line.scrollWidth - line.clientWidth;
+          if (overflow > 0) {
+            const spacing = parseFloat(getComputedStyle(line).letterSpacing) || 0;
+            corrections.push([line, spacing - (overflow + .5) / line.textContent.length]);
           }
-          for (const [line, spacing] of corrections) line.style.letterSpacing = spacing + "px";
         }
+        for (const [line, spacing] of corrections) line.style.letterSpacing = spacing + "px";
       }
     }
   }
 
-  const observer = new ResizeObserver(entries => entries.forEach(({target}) => fit(target)));
+  // Reflowing a line can change the observed height. Write on the next frame
+  // so a resize notification never triggers another layout in the same cycle.
+  const observer = new ResizeObserver(entries => {
+    requestAnimationFrame(() => entries.forEach(({target}) => fit(target)));
+  });
   function observe(paragraph, source = paragraph) {
     const original = originals.get(source) || source.cloneNode(true);
     if (original !== originals.get(paragraph)) settings.delete(paragraph);
@@ -563,10 +578,7 @@ function prepareProseLayout() {
   return observe;
 }
 const observeProse = prepareProseLayout();
-if (biography && observeProse) {
-  biography.style.textAlign = "justify";
-  observeProse(biography);
-}
+if (biography && observeProse) observeProse(biography);
 if (catalog && observeProse) {
   for (const title of catalog.querySelectorAll(".record-body h3")) observeProse(title);
 }

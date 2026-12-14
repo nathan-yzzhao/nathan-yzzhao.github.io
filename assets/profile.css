@@ -277,44 +277,52 @@ h3:lang(zh-Hans), h4:lang(zh-Hans) { letter-spacing: .005em }
   .career-list .supervision { text-wrap: pretty }
 }
 
-/* A single typographic index, with the same underline as the site navigation. */
+/* The field selector follows the width of the reading column. */
 .section.topic-index { container: topics / inline-size; padding-bottom: 0 }
 #field-tabs {
-  display: grid;
-  grid-template-columns: repeat(4,max-content);
-  justify-content: space-between;
-  margin-top: .75rem;
-  border-bottom: 1px solid var(--line);
+  display: grid; grid-template-columns: repeat(4,auto);
+  margin-top: .9rem; border-bottom: 1px solid var(--line);
 }
-#field-tabs:lang(zh-Hans) { justify-content: start; column-gap: clamp(1.65rem,8cqi,4rem) }
+#field-tabs:lang(zh-Hans) { grid-template-columns: repeat(4,1fr) }
 .field-choice {
-  display: flex; align-items: center; min-height: 2.7rem;
-  position: relative; color: #56514d; text-decoration: none;
+  display: flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 3rem; padding: .36rem .28rem; position: relative;
+  color: #4c4845; text-decoration: none; text-align: center;
 }
-.field-copy { font: 500 .96rem/1.35 var(--face); letter-spacing: -.015em; text-wrap: balance }
+.field-choice .icon { width: 1.34rem; height: 1.34rem; stroke-width: 1.5 }
+.field-copy { font: 520 .95rem/1.35 var(--face); letter-spacing: -.014em; text-wrap: balance }
 .field-copy:lang(zh-Hans) { font-size: 1rem; letter-spacing: .02em }
-.field-choice:is([aria-selected="true"],:hover,:focus-visible) { color: var(--accent) }
+.field-choice:is(:hover,:focus-visible) { color: var(--accent); background: var(--wash) }
+.field-choice[aria-selected="true"] { color: var(--accent); background: #fbf2ee; border-radius: .35rem .35rem 0 0 }
 .field-choice[aria-selected="true"]::after {
-  content: ""; position: absolute; inset-inline: 0; bottom: -1px; height: 2px; background: var(--accent);
+  content: ""; position: absolute; inset-inline: 0; bottom: -1px; height: 2px; background: var(--accent); z-index: 1;
 }
-@container topics (max-width: 36rem) {
-  #field-tabs:lang(en) { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 1rem }
-  .field-choice:lang(en) { min-height: 2.55rem; padding-block: .32rem }
-  .field-copy:lang(en) { font-size: .87rem }
+@container topics (max-width: 42rem) {
+  .field-copy:lang(en) { font-size: .88rem }
+  .field-choice { gap: .32rem }
+  .field-choice .icon { width: 1.18rem; height: 1.18rem }
+}
+@container topics (max-width: 38rem) {
+  #field-tabs:lang(en) { grid-template-columns: 1fr 1.27fr }
+  .field-choice:lang(en) { min-height: 2.8rem; justify-content: start; padding-inline: .6rem; text-align: start }
   .field-choice:nth-child(n+3):lang(en) { border-top: 1px solid var(--line) }
-  .field-choice[aria-selected="true"]::after { z-index: 1 }
 }
-@container topics (max-width: 27rem) {
-  #field-tabs:lang(zh-Hans) { column-gap: 0; justify-content: space-between }
+@container topics (max-width: 28rem) {
+  .field-copy { font-size: .85rem }
   .field-copy:lang(zh-Hans) { font-size: .89rem; letter-spacing: 0 }
+  .field-choice:lang(zh-Hans) { flex-direction: column; padding-block: .48rem; gap: .25rem }
+  .field-choice:lang(en) { padding-inline: .36rem; font-size: .85rem }
+  .field-copy:lang(en) { font-size: .84rem }
 }
-@container topics (max-width: 20rem) {
-  #field-tabs:lang(en) { column-gap: .65rem }
-  .field-copy:lang(en) { font-size: .82rem }
+@container topics (max-width: 20.8rem) {
+  #field-tabs:lang(en) { grid-template-columns: 1fr 1.12fr }
+  .field-choice:lang(en) { padding-block: .45rem }
+  .field-copy:lang(en) { font-size: .81rem }
+  .field-choice .icon { width: 1.06rem; height: 1.06rem }
 }
-@container topics (max-width: 17.9rem) {
-  #field-tabs:lang(zh-Hans) { grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: .8rem }
-  .field-choice:nth-child(n+3):lang(zh-Hans) { border-top: 1px solid var(--line) }
+@container topics (max-width: 19rem) {
+  #field-tabs:lang(zh-Hans) { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .field-choice:lang(zh-Hans) { flex-direction: row; min-height: 2.75rem }
 }
 @container topics (max-width: 15.5rem) {
   #field-tabs:lang(en), #field-tabs:lang(zh-Hans) { grid-template-columns: minmax(0,1fr) }
@@ -335,29 +343,47 @@ h3:lang(zh-Hans), h4:lang(zh-Hans) { letter-spacing: .005em }
   text-justify: inter-character; line-break: strict; line-height: 1.72
 }
 /* Scientific figures use the full text measure and keep their native aspect ratio. */
-.framework { margin: 1.25rem 0 1.3rem; padding: .5rem 0 .55rem; border-block: 1px solid var(--line) }
+.framework { margin: 1.02rem 0 1.25rem; padding-top: .32rem; border: 1px solid var(--line); border-radius: .48rem; container: frame / inline-size }
 .plate-core { container: plate / inline-size; background: white }
 .plate-core img { display: block; width: 100%; height: auto }
 .plate-core img.compact-plate { display: none }
-@container plate (max-width: 34.999rem) {
+@container plate (max-width: 36.5rem) {
   .plate-core img.wide-plate { display: none }
   .plate-core img.compact-plate { display: block }
 }
 .framework figcaption {
   display: flex; align-items: center; justify-content: space-between;
-  gap: .5rem; margin-top: .08rem; color: #585552;
-  font-size: .88rem; line-height: 1.5;
+  gap: .32rem .7rem; color: #514e4b; padding: .25rem .95rem;
+  font-size: .88rem; line-height: 1.5; border-top: 1px solid var(--line);
+  background: var(--wash); border-radius: 0 0 .48rem .48rem;
 }
 .framework figcaption p { min-width: 0; text-wrap: pretty }
-.fig-number { color: var(--ink); font-weight: 620; margin-right: .2em; white-space: nowrap }
 .framework:has([data-expand]:not([hidden])) .plate-core { cursor: zoom-in }
 .expand-figure, .close-figure {
   display: inline-flex; flex: none; align-items: center; justify-content: center;
-  width: 2rem; height: 2rem; border-radius: .32rem; color: var(--accent);
+  min-height: 2rem; border-radius: .32rem; color: var(--accent);
 }
-.expand-figure { color: var(--muted) }
+.expand-figure { gap: .45rem; font-weight: 550 }
 .expand-figure .icon { width: 1.08rem; height: 1.08rem }
-.expand-figure:hover, .framework:has(.plate-core:hover) .expand-figure, .close-figure:hover { background: var(--tint) }
+.expand-figure:hover span, .framework:has(.plate-core:hover) .expand-figure span { text-decoration: underline; text-underline-offset: .2em }
+.close-figure:hover { background: var(--tint) }
+@container frame (max-width: 40rem) {
+  .framework figcaption { flex-wrap: wrap; padding: .65rem .87rem .35rem; row-gap: .08rem }
+  .expand-figure { min-height: 2.3rem }
+}
+.method-equation { display: none }
+.viewer-body .method-equation {
+  display: flex; align-items: center; flex-wrap: wrap; gap: .38rem 1.6rem;
+  margin: 1rem .5rem 0; background: var(--wash); padding: .85rem 1.25rem;
+  border-left: 2px solid var(--accent); font-size: .97rem; line-height: 1.5;
+}
+.expression { font: 1.42rem/1.45 Georgia, "Times New Roman", serif; color: var(--accent-dark) }
+.expression :is(sup,sub) { font-size: .66em }
+.method-equation span+span { flex: 1 1 19rem }
+@media(max-width: 42.999em) {
+  .viewer-body .method-equation { margin-inline: 0; font-size: .92rem; padding: .5rem .8rem }
+  .expression { font-size: 1.18rem }
+}
 .figure-viewer {
   position: fixed; width: min(71rem,calc(100% - 1.5rem)); max-width: none;
   max-height: calc(100vh - 1.5rem);
@@ -385,10 +411,10 @@ html:has(.figure-viewer[open]) { overflow: hidden }
   padding: .48rem 0; color: var(--ink);
 }
 .related-list li:last-child a { padding-bottom: 0 }
-.study-year { font-variant-numeric: tabular-nums; font-size: .89rem; color: var(--muted) }
+.study-year { font-variant-numeric: tabular-nums; font-size: .89rem; color: var(--accent-dark); font-weight: 520 }
 .study-title { color: var(--ink); font-weight: 500; font-size: .95rem; line-height: 1.47; text-wrap: pretty }
 .study-meta { color: var(--muted); font-size: .88rem; line-height: 1.48 }
-.study-meta abbr { text-decoration: none; color: #695049 }
+.study-meta abbr { text-decoration: none; color: #514d4a }
 .related-list a:is(:hover,:focus-visible) .study-title { color: var(--accent); text-decoration: underline }
 .industry-roles { margin: 0; font-size: .95rem; line-height: 1.5 }
 .industry-roles>div { display: grid; gap: .15rem 1.2rem; grid-template-columns: minmax(0,2fr) minmax(0,3fr); padding: .62rem 0 }

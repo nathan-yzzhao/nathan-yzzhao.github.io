@@ -406,7 +406,7 @@ function prepareProseLayout() {
       return {element, start, end: start + element.textContent.length};
     });
     const heading = source.matches("h3");
-    const alignEdges = source.matches(".reading-copy, h3");
+    const alignEdges = source.matches(".reading-copy, .research-prose, h3");
     const wholeWords = alignEdges || width >= 27 * fontSize;
     const maxTracking = (heading ? .012 : .028) * fontSize;
     const minTracking = (alignEdges ? -.021 : -.016) * fontSize;
@@ -522,7 +522,7 @@ function prepareProseLayout() {
     metrics.font = font;
     const space = metrics.measureText(" ").width;
     const walker = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
-    const checkEnding = paragraph === biography || paragraph.matches("h3");
+    const checkEnding = paragraph === biography || paragraph.matches("h3, .research-prose");
     const ending = [];
     let loose = false;
     while (walker.nextNode()) {
@@ -593,15 +593,17 @@ function prepareFigureViewer(dialog) {
   caption.className = "viewer-caption research-prose";
   let opener;
   for (const button of document.querySelectorAll("[data-expand]")) {
+    const figure = button.closest("figure");
+    const plate = figure.querySelector(".plate-core");
+    plate.addEventListener("click", () => button.click());
     button.hidden = false;
     button.addEventListener("click", () => {
-      const figure = button.closest("figure");
       heading.textContent = document.getElementById(figure.getAttribute("aria-labelledby")).textContent;
-      const description = figure.querySelector("figcaption p");
+      const description = figure.querySelector(".figure-detail");
       if (caption.textContent !== description.textContent) {
         caption.replaceChildren(...[...description.childNodes].map(node => node.cloneNode(true)));
       }
-      body.replaceChildren(figure.querySelector(".plate-core").cloneNode(true), caption);
+      body.replaceChildren(plate.cloneNode(true), caption);
       opener = button;
       dialog.showModal();
       observeProse?.(caption, description);

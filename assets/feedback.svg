@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 376 70" fill="none">
+  <title>Negative feedback with a sampled step response</title>
+  <defs>
+    <pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse" x="4" y="4">
+      <circle cx="1" cy="1" r=".95" fill="#d09f8e" opacity=".48"/>
+    </pattern>
+    <linearGradient id="fill" x2="0" y2="1">
+      <stop stop-color="#f5c4ac" stop-opacity=".66"/><stop offset="1" stop-color="#fdf4ed" stop-opacity="0"/>
+    </linearGradient>
+    <path id="arrow" d="M-6 -3 1 0 -6 3Z" fill="#b76147"/>
+  </defs>
+  <path d="M272 0H376V70H272Z" fill="url(#dots)"/>
+  <g stroke="#b76147" stroke-width="1.25" stroke-linejoin="round">
+    <path d="M6 27H39M58 27H88M138 27H179M229 27H267"/>
+    <circle cx="48" cy="27" r="9" fill="#fffdfb"/>
+    <path d="M247 27V54Q247 58 243 58H52Q48 58 48 54V36"/>
+    <path d="M43.5 22.5 52.5 31.5M43.5 31.5 52.5 22.5" stroke-width="1"/>
+    <path d="M29 14v8M25 18h8M33 44h8"/>
+    <rect x="88" y="12" width="50" height="30" rx="3" fill="#fff5f0"/>
+    <rect x="179" y="12" width="50" height="30" rx="3" fill="#fffaf6"/>
+  </g>
+  <circle cx="247" cy="27" r="2.7" fill="#ae5039"/>
+  <use href="#arrow" x="38" y="27"/><use href="#arrow" x="87" y="27"/>
+  <use href="#arrow" x="178" y="27"/><use href="#arrow" x="266" y="27"/>
+  <use href="#arrow" transform="translate(48 37) rotate(-90)"/>
+  <g fill="#98402c" font-family="Georgia, Times New Roman, serif" font-size="18" font-style="italic" text-anchor="middle">
+    <text x="10" y="19">r<tspan font-size="12" dy="3.5">k</tspan></text>
+    <text x="113" y="33">K(z)</text>
+    <text x="157" y="18">u<tspan font-size="12" dy="3.5">k</tspan></text>
+    <text x="204" y="33">G(z)</text>
+    <text x="247" y="18">y<tspan font-size="12" dy="3.5">k</tspan></text>
+  </g>
+  <path d="M274 54H282V27H375" stroke="#c7a194" stroke-width="1.1" stroke-dasharray="3 3"/>
+  <path d="M282 54C292 54 292 15 306 15S320 33 332 33 342 25 353 25 361 27 376 27V57H282Z" fill="url(#fill)"/>
+  <path d="M274 54H282C292 54 292 15 306 15S320 33 332 33 342 25 353 25 361 27 376 27" stroke="#af4328" stroke-width="1.85"/>
+  <g stroke="#fffaf6" stroke-width="1" fill="#ac4025">
+    <circle cx="282" cy="54" r="3"/><circle cx="294" cy="30" r="3"/><circle cx="306" cy="15" r="3"/>
+    <circle cx="318" cy="23" r="3"/><circle cx="330" cy="32.8" r="3"/><circle cx="342" cy="28.8" r="3"/>
+    <circle cx="354" cy="25" r="3"/><circle cx="366" cy="26.5" r="3"/>
+  </g>
+</svg>

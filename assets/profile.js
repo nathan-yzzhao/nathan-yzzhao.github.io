@@ -407,7 +407,7 @@ function prepareProseLayout() {
     });
     const heading = source.matches("h3");
     const alignEdges = source.matches(".reading-copy, h3");
-    const wholeWords = heading || width >= 27 * fontSize;
+    const wholeWords = alignEdges || width >= 27 * fontSize;
     const maxTracking = (heading ? .012 : .028) * fontSize;
     const minTracking = (alignEdges ? -.021 : -.016) * fontSize;
     const points = breakpoints(text).filter(({at, hyphen}) =>
@@ -437,12 +437,12 @@ function prepareProseLayout() {
         const missed = spare - letters * count - words * gaps;
         // A small ragged edge is easier to read than a stretched title or
         // a single word left on the second line.
-        const edgeCost = heading ? .012 : (alignEdges ? 10 : 2.5);
+        const edgeCost = heading ? .012 : (alignEdges ? .095 : 2.5);
         let cost = best[j].cost + 24 + edgeCost * missed ** 2 + 7 * (words / space) ** 2 + 3500 * (letters / fontSize) ** 2;
         if (points[j].hyphen) cost += points[i].hyphen ? 42 : 18;
         if (j === end && i > 0 && gaps < 2) {
           if (heading) cost += gaps ? 125 : 700;
-          else if (alignEdges) cost += (gaps ? 45 : 110) + (points[i].hyphen ? 160 : 0);
+          else if (alignEdges) cost += gaps ? 450 : 1200;
           else cost += (gaps ? 360 : 900) + 2 * Math.max(0, .4 * width - natural) ** 2 + (points[i].hyphen ? 900 : 0);
         }
         // Correct subpixel rounding when a composed line can reach the margin
